@@ -2801,30 +2801,30 @@ var require_llhttp_simd_wasm$1 = /* @__PURE__ */ __commonJSMin(((exports, module
 }));
 // node_modules/.pnpm/undici@6.29.2/node_modules/undici/lib/web/fetch/constants.js
 var require_constants$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const corsSafeListedMethods = [
+	const corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	const corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	const nullBodyStatus = [
+	const nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	const redirectStatus = [
+	]);
+	const redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	const redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	const badPorts = [
+	const badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -2907,12 +2907,12 @@ var require_constants$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	const badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	const referrerPolicy = [
+	const referrerPolicy = /** @type {const} */ ([
 		"",
 		"no-referrer",
 		"no-referrer-when-downgrade",
@@ -2922,63 +2922,63 @@ var require_constants$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	const referrerPolicySet = new Set(referrerPolicy);
-	const requestRedirect = [
+	const requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	const safeMethods = [
+	]);
+	const safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE"
-	];
+	]);
 	const safeMethodsSet = new Set(safeMethods);
-	const requestMode = [
+	const requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	const requestCredentials = [
+	]);
+	const requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	const requestCache = [
+	]);
+	const requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	const requestBodyHeader = [
+	const requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	const requestDuplex = ["half"];
+	const requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	const forbiddenMethods = [
+	const forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	const forbiddenMethodsSet = new Set(forbiddenMethods);
-	const subresource = [
+	const subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -2991,7 +2991,7 @@ var require_constants$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -3718,6 +3718,7 @@ var require_util$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"sha512"
 		];
 		supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+		/* c8 ignore next 3 */
 	} catch {}
 	function responseURL(response) {
 		const urlList = response.urlList;
@@ -14260,6 +14261,7 @@ var require_frame$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let bufIdx = BUFFER_SIZE;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {
 		crypto = { randomFillSync: function randomFillSync(buffer, _offset, _size) {
 			for (let i = 0; i < buffer.length; ++i) buffer[i] = Math.random() * 255 | 0;
@@ -14337,6 +14339,7 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let crypto;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {}
 	/**
 	* @see https://websockets.spec.whatwg.org/#concept-websocket-establish
@@ -19448,7 +19451,7 @@ function messageDesc(file, path, ...paths) {
 * Describes the message google.protobuf.FileDescriptorProto.
 * Use `create(FileDescriptorProtoSchema)` to create a new message.
 */
-const FileDescriptorProtoSchema = /*@__PURE__*/ messageDesc(/* @__PURE__ */ boot({
+const FileDescriptorProtoSchema = /*@__PURE__*/ messageDesc(/*@__PURE__*/ boot({
 	"name": "google/protobuf/descriptor.proto",
 	"package": "google.protobuf",
 	"messageType": [
@@ -22502,25 +22505,10 @@ const UploadAddonRequestSchema = /*@__PURE__*/ messageDesc(file_ankiweb, 5);
 * Use `create(UploadAddonResponseSchema)` to create a new message.
 */
 const UploadAddonResponseSchema = /*@__PURE__*/ messageDesc(file_ankiweb, 6);
-/**
-* @generated from enum net.ankiweb.LoginResponseStatus
-*/
 let LoginResponseStatus = /* @__PURE__ */ function(LoginResponseStatus) {
-	/**
-	* @generated from enum value: LOGIN_RESPONSE_STATUS_UNKNOWN = 0;
-	*/
 	LoginResponseStatus[LoginResponseStatus["UNKNOWN"] = 0] = "UNKNOWN";
-	/**
-	* @generated from enum value: LOGIN_RESPONSE_STATUS_AUTHENTICATED = 1;
-	*/
 	LoginResponseStatus[LoginResponseStatus["AUTHENTICATED"] = 1] = "AUTHENTICATED";
-	/**
-	* @generated from enum value: LOGIN_RESPONSE_STATUS_INVALID_USER = 2;
-	*/
 	LoginResponseStatus[LoginResponseStatus["INVALID_USER"] = 2] = "INVALID_USER";
-	/**
-	* @generated from enum value: LOGIN_RESPONSE_STATUS_INVALID_PASS = 3;
-	*/
 	LoginResponseStatus[LoginResponseStatus["INVALID_PASS"] = 3] = "INVALID_PASS";
 	return LoginResponseStatus;
 }({});
@@ -23410,7 +23398,7 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* @see https://developer.mozilla.org/docs/Web/HTTP/Headers
 	*/
-	const wellknownHeaderNames = [
+	const wellknownHeaderNames = /** @type {const} */ ([
 		"Accept",
 		"Accept-Encoding",
 		"Accept-Language",
@@ -23506,7 +23494,7 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"X-Powered-By",
 		"X-Requested-With",
 		"X-XSS-Protection"
-	];
+	]);
 	/** @type {Record<typeof wellknownHeaderNames[number]|Lowercase<typeof wellknownHeaderNames[number]>, string>} */
 	const headerNameLowerCasedRecord = {};
 	Object.setPrototypeOf(headerNameLowerCasedRecord, null);
@@ -24736,30 +24724,30 @@ var require_diagnostics = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/web/fetch/constants.js
 var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const corsSafeListedMethods = [
+	const corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	const corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	const nullBodyStatus = [
+	const nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	const redirectStatus = [
+	]);
+	const redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	const redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	const badPorts = [
+	const badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -24842,12 +24830,12 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	const badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policy-header
 	*/
-	const referrerPolicyTokens = [
+	const referrerPolicyTokens = /** @type {const} */ ([
 		"no-referrer",
 		"no-referrer-when-downgrade",
 		"same-origin",
@@ -24856,68 +24844,68 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	const referrerPolicy = ["", ...referrerPolicyTokens];
+	const referrerPolicy = /** @type {const} */ (["", ...referrerPolicyTokens]);
 	const referrerPolicyTokensSet = new Set(referrerPolicyTokens);
-	const requestRedirect = [
+	const requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	const safeMethods = [
+	]);
+	const safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE",
 		"QUERY"
-	];
+	]);
 	const safeMethodsSet = new Set(safeMethods);
-	const requestMode = [
+	const requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	const requestCredentials = [
+	]);
+	const requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	const requestCache = [
+	]);
+	const requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	const requestBodyHeader = [
+	const requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	const requestDuplex = ["half"];
+	const requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	const forbiddenMethods = [
+	const forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	const forbiddenMethodsSet = new Set(forbiddenMethods);
-	const subresource = [
+	const subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -24930,7 +24918,7 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -26699,7 +26687,7 @@ var require_runtime_features = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			return false;
 		}
 	}
-	const runtimeFeaturesAsNodeModule = ["crypto", "sqlite"];
+	const runtimeFeaturesAsNodeModule = /** @type {const} */ (["crypto", "sqlite"]);
 	/** @typedef {typeof runtimeFeaturesAsNodeModule[number]} RuntimeFeatureByNodeModule */
 	/** @typedef {RuntimeFeatureByNodeModule} Feature */
 	/**
@@ -26707,7 +26695,10 @@ var require_runtime_features = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	* @returns {boolean}
 	*/
 	function detectRuntimeFeature(feature) {
-		if (runtimeFeaturesAsNodeModule.includes(feature)) return detectRuntimeFeatureByNodeModule(`node:${feature}`);
+		if (runtimeFeaturesAsNodeModule.includes(
+			feature
+			/** @type {RuntimeFeatureByNodeModule} */
+		)) return detectRuntimeFeatureByNodeModule(`node:${feature}`);
 		throw new TypeError(`unknown feature: ${feature}`);
 	}
 	/**
@@ -26760,9 +26751,7 @@ var require_formdata = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const nodeUtil = __require("node:util");
 	const { runtimeFeatures } = require_runtime_features();
 	const random = runtimeFeatures.has("crypto") ? __require("node:crypto").randomInt : (max) => Math.floor(Math.random() * max);
-	let getFormDataState;
-	let setFormDataState;
-	let getFormDataBoundary;
+	let getFormDataState, setFormDataState, getFormDataBoundary;
 	var FormData = class {
 		#state = [];
 		#boundary = null;
@@ -38736,11 +38725,11 @@ var require_snapshot_utils = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		}
 		return normalizedHeaders;
 	}
-	const validSnapshotModes = [
+	const validSnapshotModes = /** @type {const} */ ([
 		"record",
 		"playback",
 		"update"
-	];
+	]);
 	/** @typedef {typeof validSnapshotModes[number]} SnapshotMode */
 	/**
 	* @param {*} mode - The snapshot mode to validate
@@ -40716,7 +40705,7 @@ var require_cache$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	*/
 	function parseVaryHeader(varyHeader, headers) {
 		if (hasVaryStar(varyHeader)) return headers;
-		const output = {};
+		const output = /** @type {Record<string, string | string[] | null>} */ ({});
 		const varyingHeaders = splitVaryHeader(varyHeader);
 		for (const header of varyingHeaders) {
 			const trimmedHeader = trimOWS(header).toLowerCase();
@@ -42715,7 +42704,7 @@ var require_decompress = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		deflate: createInflate,
 		zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })
 	};
-	const defaultSkipStatusCodes = [204, 304];
+	const defaultSkipStatusCodes = /** @type {const} */ ([204, 304]);
 	const defaultMaxSize = 0;
 	/**
 	* Limits the output of one stage in a decompression chain.
@@ -44155,10 +44144,7 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 	};
-	let getHeadersGuard;
-	let setHeadersGuard;
-	let getHeadersList;
-	let setHeadersList;
+	let getHeadersGuard, setHeadersGuard, getHeadersList, setHeadersList;
 	var Headers = class {
 		#guard;
 		/**
@@ -44335,10 +44321,7 @@ var require_response = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const assert = __require("node:assert");
 	const { isomorphicEncode, serializeJavascriptValueToJSONString } = require_infra();
 	const textEncoder = new TextEncoder("utf-8");
-	let getResponseHeaders;
-	let setResponseHeaders;
-	let getResponseState;
-	let setResponseState;
+	let getResponseHeaders, setResponseHeaders, getResponseState, setResponseState;
 	var Response = class {
 		/** @type {Headers} */
 		#headers;
@@ -44762,13 +44745,7 @@ var require_request = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return ac.signal;
 	}
 	let patchMethodWarning = false;
-	let setRequestSignal;
-	let getRequestDispatcher;
-	let setRequestDispatcher;
-	let setRequestHeaders;
-	let getRequestState;
-	let setRequestState;
-	let removeRequestAbortListener;
+	let setRequestSignal, getRequestDispatcher, setRequestDispatcher, setRequestHeaders, getRequestState, setRequestState, removeRequestAbortListener;
 	var Request = class {
 		/** @type {AbortSignal} */
 		#signal;
@@ -45341,7 +45318,7 @@ var require_subresource_integrity = /* @__PURE__ */ __commonJSMin(((exports, mod
 	* @returns {number} The index of the algorithm in the valid SRI hash algorithm
 	* token set.
 	*/
-	const getSRIHashAlgorithmIndex = Map.prototype.get.bind(validSRIHashAlgorithmTokenSet);
+	const getSRIHashAlgorithmIndex = /** @type {GetSRIHashAlgorithmIndex} */ (Map.prototype.get.bind(validSRIHashAlgorithmTokenSet));
 	/**
 	* @typedef IsValidSRIHashAlgorithm
 	* @see https://w3c.github.io/webappsec-subresource-integrity/#valid-sri-hash-algorithm-token
@@ -45383,7 +45360,7 @@ var require_subresource_integrity = /* @__PURE__ */ __commonJSMin(((exports, mod
 				strongest = item;
 				continue;
 			}
-			const currentAlgorithm = strongest.alg;
+			const currentAlgorithm = /** @type {Metadata} */ strongest.alg;
 			const currentAlgorithmIndex = getSRIHashAlgorithmIndex(currentAlgorithm);
 			const newAlgorithm = item.alg;
 			const newAlgorithmIndex = getSRIHashAlgorithmIndex(newAlgorithm);
